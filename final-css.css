@@ -1,0 +1,358 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -.022em;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        /* 导航栏 */
+        /*固定在顶部，半透明黑底，高 44px（类似苹果官网导航高度），z-index 保证在最上层。*/
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 44px;
+            background: rgba(0, 0, 0, 0.8);
+            /*backdrop-filter: blur(20px);*/
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /*居中容器，内部导航项横向排列，间距 40px。*/
+        .nav-container {
+            max-width: 1024px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 22px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+        /*导航文字颜色浅灰，透明度 0.8，悬停时变不透明。*/
+        .nav-link {
+            color: #f5f5f7;
+            text-decoration: none;
+            font-size: 12px;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+            padding: 10px 0;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+        }
+
+        /* 下拉菜单 */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(29, 29, 31, 0.9);
+            /*backdrop-filter: blur(20px);*/
+            min-width: 200px;
+            border-radius: 8px;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            margin-top: 0;
+        }
+
+        .dropdown-item {
+            padding: 8px 0;
+            color: #f5f5f7;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            color: #2997ff;
+        }
+
+        /* 主要内容区域 */
+        /*避开固定导航栏的高度，内容居中。*/
+        .hero-section {
+            margin-top: 44px;
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 28px;
+            color: #86868b;
+            margin-bottom: 20px;
+        }
+
+        .hero-links {
+            font-size: 21px;
+        }
+
+        .hero-link {
+            color: #2997ff;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+
+        .hero-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 产品展示区域 */
+        .products-grid {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #1d1d1f;
+            border-radius: 18px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.4s ease;
+            margin-bottom: 20px;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .product-desc {
+            font-size: 17px;
+            color: #86868b;
+            line-height: 1.4;
+        }
+
+        /* 滚动式图片播放器 */
+        .scroll-gallery {
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .gallery-container {
+            display: flex;
+            animation: scrollGallery 20s linear infinite;
+            height: 100%;
+        }
+
+        .gallery-item {
+            min-width: 300px;
+            height: 100%;
+            margin-right: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        @keyframes scrollGallery {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 视频区域 */
+        .video-section {
+            max-width: 800px;
+            margin: 80px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .video-title {
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .video-container {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-player {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        /* 特色区域 */
+        .feature-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .feature-content h2 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-content p {
+            font-size: 21px;
+            color: #86868b;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+
+        .feature-link {
+            color: #2997ff;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .feature-link:hover {
+            text-decoration: underline;
+        }
+
+        .feature-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 18px;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* 底部 */
+        .footer {
+            background: #1d1d1f;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: #86868b;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .footer-link:hover {
+            color: #fff;
+        }
+
+        .footer-copyright {
+            color: #86868b;
+            font-size: 12px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 40px;
+            }
+            
+            .hero-subtitle {
+                font-size: 21px;
+            }
+            
+            .feature-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .nav-menu {
+                gap: 20px;
+            }
+            
+            .nav-link {
+                font-size: 10px;
+            }
+        }
